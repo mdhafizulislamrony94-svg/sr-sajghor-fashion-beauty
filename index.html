@@ -680,7 +680,7 @@
 
     background: white;
 
-    z-index: 99999;
+    z-index: 2000;
 
     box-shadow: -10px 0 35px rgba(0,0,0,0.18);
 
@@ -729,10 +729,6 @@
     font-size: 18px;
 
     cursor: pointer;
-transform: none;
-    position: relative;
-    z-index: 2005;
-    flex-shrink: 0;
 }
 
 .cart-items {
@@ -1883,117 +1879,52 @@ transform: none;
     }
 }
 
+
+
+        /* ===== SR SAJGHOR HOMEPAGE REFRESH ===== */
+        body { overflow-x: hidden; background: #fffafd; }
+        .main-header { padding: 13px clamp(18px, 5vw, 76px); gap: clamp(12px, 2vw, 28px); }
+        .main-header .logo { font-size: clamp(19px, 1.8vw, 27px); }
+        .header-search { max-width: 720px; }
+        .special-offer { max-width: 1440px; margin: 22px auto; width: calc(100% - 48px); }
+        .hero { min-height: 430px; padding: clamp(55px, 7vw, 90px) 22px; }
+        .hero-content { width: min(100%, 980px); }
+        .hero h1 { letter-spacing: -.5px; }
+        .section { width: 100%; padding: clamp(48px, 5.5vw, 76px) clamp(18px, 5vw, 76px); }
+        .categories { width: min(100%, 1240px); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .category { min-height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .products { width: min(100%, 1400px); grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); }
+        .product-tools { width: min(100%, 900px); margin: 0 auto 28px; display: flex; justify-content: center; gap: 12px; }
+        .product-tools input, .product-tools select { min-height: 44px; border: 1px solid #e8c6dc; border-radius: 10px; padding: 0 14px; background: #fff; }
+        .video-section { padding: clamp(42px, 5vw, 70px) clamp(18px, 5vw, 76px); }
+        .video-gallery { width: min(100%, 1400px); grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+        .benefits-section { padding: 52px clamp(18px, 5vw, 76px); background: linear-gradient(135deg,#fff1f7,#f5efff); }
+        .benefits-grid { width: min(100%, 1240px); margin: 26px auto 0; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; }
+        .benefit-card { padding: 25px 20px; border: 1px solid #f0d6e7; border-radius: 18px; background: rgba(255,255,255,.9); text-align: center; box-shadow: 0 8px 24px rgba(90,30,75,.06); }
+        .benefit-card .benefit-icon { font-size: 34px; margin-bottom: 10px; }
+        .benefit-card h3 { color: #8e2de2; margin-bottom: 8px; font-size: 18px; }
+        .benefit-card p { color: #746774; line-height: 1.65; font-size: 14px; }
+        .brand-note { max-width: 900px; margin: 0 auto; color: #665766; line-height: 1.9; font-size: 16px; }
+        @media (max-width: 760px) {
+          .main-header { justify-content: space-between; }
+          .categories { grid-template-columns: 1fr; max-width: 520px; }
+          .products { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 13px; }
+          .product-info { padding: 13px; }
+          .product-image { height: 190px; }
+          .product-tools { flex-direction: column; }
+          .benefits-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 440px) {
+          .products { grid-template-columns: 1fr; max-width: 420px; }
+          .product-image { height: 260px; }
+          .hero { min-height: 390px; }
+          .special-offer { width: calc(100% - 28px); }
+        }
+
     </style>
 </head>
 
-<!-- ================= VIDEO GALLERY ================= -->
-
-<section class="video-section">
-
-    <h2>🎬 আমাদের ভিডিও বিজ্ঞাপন</h2>
-
-    <div class="video-gallery" id="videoGallery">
-
-        <p>⏳ ভিডিও লোড হচ্ছে...</p>
-
-    </div>
-
-</section>
-
-<script>
-async function loadVideos() {
-
-    const gallery = document.getElementById("videoGallery");
-
-        const videoSection = document.querySelector(".video-section");
-
-    videoSection.style.display = "none";
-
-try {
-
-        const response = await fetch("/api/videos");
-        const data = await response.json();
-
-        if (!data.success || data.videos.length === 0) {
-
-            gallery.innerHTML =
-                "<p>📭 এখনো কোনো ভিডিও আপলোড করা হয়নি।</p>";
-
-            return;
-        }
-
-                videoSection.style.display = "block";
-
-        gallery.innerHTML = "";
-
-        data.videos.forEach(function(video) {
-             const card = document.createElement("div");
-
-             card.className = "video-card";
-
-             const productName = video.productName || "SR Sajghor Fashion & Beauty";
-
-const productPrice = video.productPrice
-    ? "৳ " + video.productPrice
-    : "দাম জানতে যোগাযোগ করুন";
-
-card.innerHTML = `
-    <video controls preload="metadata">
-        <source src="${video.url}" type="video/mp4">
-        আপনার ব্রাউজার ভিডিও চালাতে পারছে না।
-    </video>
-
-    <h3>🎬 ${productName}</h3>
-
-    <p style="
-        margin:8px 0;
-        color:#555;
-        font-size:14px;
-    ">
-        ✨ নতুন কালেকশন — আজকের বিশেষ অফার
-    </p>
-
-    <p style="
-        font-size:20px;
-        font-weight:bold;
-        color:#d4145a;
-        margin:10px 0;
-    ">
-        ${productPrice}
-    </p>
-
-    <button
-        onclick="orderProduct('${productName}', ${Number(video.productPrice) || 0})"
-        style="
-            width:100%;
-            padding:12px;
-            border:none;
-            border-radius:10px;
-            background:linear-gradient(135deg,#d4145a,#8e2de2);
-            color:white;
-            font-weight:bold;
-            cursor:pointer;
-        "
-    >
-        🛒 এখনই অর্ডার করুন
-    </button>
-`;
-
-            gallery.appendChild(card);
-        });
-
-    } catch (error) {
-
-        console.error("Video loading error:", error);
-
-        gallery.innerHTML =
-            "<p>❌ ভিডিও লোড করা যাচ্ছে না।</p>";
-    }
-}
-
-loadVideos();
-</script>
-
+<body>
 
 <!-- ================= NEW HEADER ================= -->
 
@@ -2053,7 +1984,7 @@ loadVideos();
 </header>
 
 <!-- SPECIAL OFFER BANNER -->
-<section class="special-offer" id="specialOfferBanner" style="display:none;">
+<section class="special-offer">
     <div class="offer-content">
         <span class="offer-badge">🔥 SPECIAL OFFER</span>
 
@@ -2069,24 +2000,7 @@ loadVideos();
     </div>
 </section>
 
-<script>
-async function loadSpecialOffer() {
-    const banner = document.getElementById("specialOfferBanner");
-    try {
-        const response = await fetch("/api/offer-settings");
-        const data = await response.json();
-        if (data.success && data.active === true) {
-            banner.style.display = "block";
-        } else {
-            banner.style.display = "none";
-        }
-    } catch (error) {
-        console.error("Special Offer loading error:", error);
-        banner.style.display = "none";
-    }
-}
-loadSpecialOffer();
-</script><!-- ================= HERO ================= -->
+<!-- ================= HERO ================= -->
 
 <section class="hero">
 
@@ -2215,6 +2129,120 @@ loadSpecialOffer();
     </div>
 
 </section>
+
+
+<!-- ================= SHOPPING BENEFITS ================= -->
+<section class="benefits-section" aria-label="আমাদের সেবাসমূহ">
+  <h2 class="section-title" style="display:block;text-align:center">কেন SR সাজঘর?</h2>
+  <p class="section-subtitle" style="text-align:center;margin-bottom:0">আপনার কেনাকাটাকে সহজ ও আনন্দদায়ক করতে আমাদের অঙ্গীকার</p>
+  <div class="benefits-grid">
+    <article class="benefit-card"><div class="benefit-icon">✨</div><h3>পছন্দের কালেকশন</h3><p>ফ্যাশন, থ্রি-পিস ও বিউটি পণ্যের বাছাই করা কালেকশন এক জায়গায়।</p></article>
+    <article class="benefit-card"><div class="benefit-icon">🛍️</div><h3>সহজ অর্ডার</h3><p>পণ্য বেছে কার্টে যোগ করুন এবং সহজেই অর্ডার সম্পন্ন করুন।</p></article>
+    <article class="benefit-card"><div class="benefit-icon">💬</div><h3>সহযোগিতা ও যোগাযোগ</h3><p>পণ্য বা অর্ডার সম্পর্কে জানতে আমাদের সঙ্গে যোগাযোগ করতে পারবেন।</p></article>
+  </div>
+</section>
+
+<!-- ================= VIDEO GALLERY ================= -->
+
+<section class="video-section">
+
+    <h2>🎬 আমাদের ভিডিও বিজ্ঞাপন</h2>
+
+    <div class="video-gallery" id="videoGallery">
+
+        <p>⏳ ভিডিও লোড হচ্ছে...</p>
+
+    </div>
+
+</section>
+
+<script>
+async function loadVideos() {
+
+    const gallery = document.getElementById("videoGallery");
+
+    try {
+
+        const response = await fetch("/api/videos");
+        const data = await response.json();
+
+        if (!data.success || data.videos.length === 0) {
+
+            gallery.innerHTML =
+                "<p>📭 এখনো কোনো ভিডিও আপলোড করা হয়নি।</p>";
+
+            return;
+        }
+
+        gallery.innerHTML = "";
+
+        data.videos.forEach(function(video) {
+             const card = document.createElement("div");
+
+             card.className = "video-card";
+
+             const productName = video.productName || "SR Sajghor Fashion & Beauty";
+
+const productPrice = video.productPrice
+    ? "৳ " + video.productPrice
+    : "দাম জানতে যোগাযোগ করুন";
+
+card.innerHTML = `
+    <video controls preload="metadata">
+        <source src="${video.url}" type="video/mp4">
+        আপনার ব্রাউজার ভিডিও চালাতে পারছে না।
+    </video>
+
+    <h3>🎬 ${productName}</h3>
+
+    <p style="
+        margin:8px 0;
+        color:#555;
+        font-size:14px;
+    ">
+        ✨ নতুন কালেকশন — আজকের বিশেষ অফার
+    </p>
+
+    <p style="
+        font-size:20px;
+        font-weight:bold;
+        color:#d4145a;
+        margin:10px 0;
+    ">
+        ${productPrice}
+    </p>
+
+    <button
+        onclick="orderProduct('${productName}', ${Number(video.productPrice) || 0})"
+        style="
+            width:100%;
+            padding:12px;
+            border:none;
+            border-radius:10px;
+            background:linear-gradient(135deg,#d4145a,#8e2de2);
+            color:white;
+            font-weight:bold;
+            cursor:pointer;
+        "
+    >
+        🛒 এখনই অর্ডার করুন
+    </button>
+`;
+
+            gallery.appendChild(card);
+        });
+
+    } catch (error) {
+
+        console.error("Video loading error:", error);
+
+        gallery.innerHTML =
+            "<p>❌ ভিডিও লোড করা যাচ্ছে না।</p>";
+    }
+}
+
+loadVideos();
+</script>
 
 
 <!-- ================= FOOTER ================= -->
@@ -2423,21 +2451,9 @@ if (customerOrderId) {
                             </div>
 
 
-                            <div class="price">
-    ${product.offerActive ? `
-        <span style="text-decoration:line-through;color:#888;font-size:14px;">
-            ৳ ${product.originalPrice}
-        </span>
-        <strong style="color:#d4145a;font-size:21px;margin-left:7px;">
-            ৳ ${product.effectivePrice}
-        </strong>
-        <span style="display:inline-block;background:#d4145a;color:white;padding:3px 8px;border-radius:12px;font-size:12px;margin-left:5px;">
-            ${product.discountPercent}% ছাড়
-        </span>
-    ` : `
-        <strong>৳ ${product.price}</strong>
-    `}
-</div>
+                            <p class="price">
+                                ৳ ${product.price}
+                            </p>
 
 
                             <p class="description">
@@ -2512,40 +2528,43 @@ function updateCartCount() {
 } 
 
 function orderProduct(product) {
+
     const stock = Number(product.stock);
+
     if (stock <= 0) {
         alert("❌ এই Product বর্তমানে Stock Out!");
         return;
     }
-    const salePrice = Number(
-        product.offerActive
-            ? product.effectivePrice
-            : product.price
-    );
+
     const existing = cart.find(item => item.id === product.id);
+
     if (existing) {
+
         if (existing.quantity >= stock) {
             alert("❌ যতগুলো Stock আছে তার বেশি নেওয়া যাবে না!");
             return;
         }
+
         existing.quantity += 1;
+
     } else {
+
         cart.push({
             id: product.id,
             name: product.name,
-            price: salePrice,
-            originalPrice: Number(product.originalPrice ?? product.price),
-            offerActive: product.offerActive === true,
-            discountAmount: Number(product.discountAmount || 0),
-            discountPercent: Number(product.discountPercent || 0),
+            price: Number(product.price),
             stock: stock,
             quantity: 1,
             image: product.image || ""
         });
+
     }
+
     updateCartCount();
     renderCart();
+
     alert("🛒 " + product.name + " কার্টে যোগ হয়েছে!");
+
 }
 
 
@@ -2615,22 +2634,9 @@ function renderCart() {
                     ${item.name}
                 </h4>
 
-                <div style="margin-top:8px;">
-    ${item.offerActive ? `
-        <span style="text-decoration:line-through;color:#888;font-size:13px;">
-            ৳ ${item.originalPrice}
-        </span>
-        <strong style="color:#d4145a;margin-left:7px;">
-            ৳ ${price}
-        </strong>
-        <span style="color:#d4145a;font-size:12px;margin-left:5px;">
-            ${item.discountPercent}% ছাড়
-        </span>
-    ` : `
-        <strong>৳ ${price}</strong>
-    `}
-    × ${quantity}
-</div>
+                <p>
+                    ৳ ${price} × ${quantity}
+                </p>
 
                 <div style="
                     display:flex;
